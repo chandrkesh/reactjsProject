@@ -1,0 +1,27 @@
+.navbar {
+  display: flex; /*show data horizantal*/
+  justify-content: space-between; /*show space in logo and menu*/
+  border-bottom: 1px solid black;  /*add border in navbar*/
+}
+.navbar > ul {
+    /*display: flex; */
+}
+.navbar > ul > li {
+    padding: 10px;
+    list-style-type: none; /*li me dot ko hide karta hai*/
+}
+.product_cart {
+    display: flex;  /*show data horizantal*/
+    flex-wrap: wrap; /*show data horizantal*/
+    margin-top: 20px;
+}
+.product {
+    width: 200px;
+    border: 1px solid black;
+    padding: 5px;
+    margin: 10px;
+    text-align: center;
+}
+.product > .product_img {
+   /* width: 150px;*/
+}
