@@ -5,3 +5,5 @@
 3 pnx parcel index.html // this command is run this file
 
 4 npm uninstall parcel
+
+5 npm i react-router-dom

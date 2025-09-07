@@ -2,16 +2,70 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import Navbar from "./components/Navbar";  //default export
 import { ProductCart } from "./components/ProductCart"; // named export
+import { createBrowserRouter,RouterProvider,Outlet } from "react-router-dom"; 
+import Kid from "./components/Kid";
+import Men from "./components/Men";
+import Cart from "./components/Cart";
+import Women from "./components/Women";
+import Error from "./components/Error";
 
 
 const App = () => {
   return (
     <div>
       <Navbar />
-      <ProductCart />
+      {/* <ProductCart />  // comment for use outlet here for multiple page use navbar*/}
+      <Outlet/>
     </div>
   );
 };
+const appRouter = createBrowserRouter([
+  {
+    path:"/",
+    element:<App/>,
+    errorElement:<Error/>,
+    children:[
+      {
+        path:"/",
+        element:<ProductCart/>
+      },
+      {
+        path:"/Kid",
+        element:<Kid/>
+      },
+      {
+        path:"/men",
+        element:<Men/>
+      },
+      {
+        path:"/women",
+        element:<Women/>
+      },
+      {
+        path:"/cart",
+        element:<Cart/>
+      }
+    ]
+
+  },
+  // {
+  //   path:"/Kid",
+  //   element:<Kid/>
+  // },
+  // {
+  //   path:"/men",
+  //   element:<Men/>
+  // },
+  // {
+  //   path:"/women",
+  //   element:<Women/>
+  // },
+  // {
+  //   path:"/cart",
+  //   element:<Cart/>
+  // }
+]);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<App />);
+//root.render(<App />); //for simple render without router
+root.render(<RouterProvider router={appRouter}/>)
