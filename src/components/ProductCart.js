@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Product } from "./Product";
 import Skeleton1 from "./Skeleton1";
+import { Link } from "react-router-dom";
 //named export
 export const ProductCart = () => {
   const [listOfProduct,setListOfProduct] = useState([]);
@@ -30,7 +31,7 @@ export const ProductCart = () => {
           const filterData = listOfProduct.filter((product)=>{
             return  product.title.toLowerCase().includes(searchText.toLowerCase());
           }) 
-          console.log(filterData);
+          //console.log(filterData);
           setFilterProductData(filterData);
         }}>Search</button>
       </div>
@@ -49,9 +50,10 @@ export const ProductCart = () => {
       <div className="product_cart">
         {filterProductData.map((product, index) => {
           //console.log(product);
-          return <Product key={product.id} product={product} />;
+         //return <Product key={product.id} product={product} />; // commet for use link for open product details page
+        return <Link key={product.id} to={`/product_details/${product.id}`} className="product_link" ><Product product={ product}/></Link>
         })}
       </div>
     </div>
   );
-};
+}

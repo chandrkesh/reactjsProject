@@ -16,14 +16,29 @@
     margin-top: 20px;
 }
 .product {
+    flex-direction: column;
+    justify-content: space-between;
     width: 200px;
     border: 1px solid black;
-    padding: 5px;
+    padding: 15px;
     margin: 10px;
+    min-height: 400px;
     text-align: center;
 }
+ 
 .product > .product_img {
    /* width: 150px;*/
+}
+.product_link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product_link:hover {
+  /*text-decoration: underline; *//* optional for hover effect */
+}
+.show_product_details_butt {
+    margin-top: auto;
 }
 
 .skeleton_container {
