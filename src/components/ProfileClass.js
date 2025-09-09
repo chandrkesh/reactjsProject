@@ -6,16 +6,22 @@ class ProfileClass extends React.Component {
         super(props)
         this.state = {
             count:0
-        }
+        };
+        console.log("ProfileClass construct fuction call");
     }
     increment = ()=> {
        
         this.setState({count:this.state.count+1});
         console.log(this.state.count);
+    };
+
+    componentDidMount(){
+       console.log("ProfileClass componentDidMount fuction call");
     }
 
     render(){
-        // render method is use to return somme pice jxs 
+        // render method is use to return somme pice of jsx 
+        console.log("ProfileClass render fuction call");
         return (
             <div style={{ "border": "3px solid black","textAlign": "center","alignItems" :"center",marginTop:"10px" }}>
                 <h1>Class Components</h1>
