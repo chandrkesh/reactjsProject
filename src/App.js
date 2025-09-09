@@ -9,6 +9,7 @@ import Cart from "./components/Cart";
 import Women from "./components/Women";
 import Error from "./components/Error";
 import ProductDetail from "./components/ProductDetails";
+import About from "./components/About";
 
 
 const App = () => {
@@ -49,6 +50,10 @@ const appRouter = createBrowserRouter([
       {
         path:"/product_details/:productId",
         element:<ProductDetail/>
+      },
+      {
+        path:"/about",
+        element:<About/>
       }
     ]
 
