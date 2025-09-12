@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense,lazy } from "react";
 import ReactDOM from "react-dom/client";
 import Navbar from "./components/Navbar";  //default export
 import { ProductCart } from "./components/ProductCart"; // named export
@@ -9,8 +9,11 @@ import Cart from "./components/Cart";
 import Women from "./components/Women";
 import Error from "./components/Error";
 import ProductDetail from "./components/ProductDetails";
-import About from "./components/About";
+//import About from "./components/About";
+//import Grocery from "./components/Grocery"; //normal import na karke hum lazy me dalenge 
 
+const About = lazy(()=> import('./components/About'));
+const Grocery = lazy(() => import('./components/Grocery'));
 
 const App = () => {
   return (
@@ -44,6 +47,10 @@ const appRouter = createBrowserRouter([
         element:<Women/>
       },
       {
+        path:"/grocery",
+        element:<Suspense fallback={<h1>Loading .......</h1>}><Grocery/></Suspense>
+      },
+      {
         path:"/cart",
         element:<Cart/>
       },
@@ -53,7 +60,7 @@ const appRouter = createBrowserRouter([
       },
       {
         path:"/about",
-        element:<About/>
+        element:<Suspense fallback={<h1 style={{ textAlign:"center","alignItems":"center" }}>Loading.....</h1>}><About/></Suspense>
       }
     ]
 

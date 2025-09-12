@@ -9,6 +9,17 @@ export const ProductCart = () => {
   const [searchText,setSearchText] = useState("");
   useEffect(()=>{
       fetchData();
+
+    //clean-up in function component 
+    const timer= setInterval(() => {
+      console.log("Clean-up in function component");
+    }, 3000);
+
+    // ye return function clean-up karane ke kam aata hai
+    
+    return () => {
+        clearInterval(timer);
+    }
   },[]);
 
   const fetchData = async () => {

@@ -1,9 +1,10 @@
 import { useEffect,useState } from "react";
 import { useParams } from "react-router";
+import useGetSingleProduct from "../hook/useGetSingleProduct";
 const ProductDetail = () => {
-    const [singleProduct,setSingleProduct] = useState(null);
+   // const [singleProduct,setSingleProduct] = useState(null);
     const {productId} = useParams();
-    useEffect(()=>{
+   /* useEffect(()=>{
        fetchData();
     },[]);
     const fetchData = async () =>{
@@ -25,6 +26,10 @@ const ProductDetail = () => {
         }
        
     }
+    */
+   /// use single resposbility principal
+   // call custom hook here
+   const singleProduct = useGetSingleProduct(productId);
     if(singleProduct===null){
         return <div style={{"display":"flex","justifyContent":"center","alignItems":"center","height":"80vh",fontSize:"24px" }}>
             <div style={{fontWeight: 'bold',}}><strong>Loding......</strong></div>
