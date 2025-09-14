@@ -38,7 +38,8 @@ const ProductDetail = () => {
        
     //const [image,price,description,rate,category,title] = singleProduct;
     return singleProduct === null ? <div style={styles.container}>Loding....</div> :(
-        <div className="product_details_div" style={{ "display":"flex","padding":"20px","gap":"30px" }}>
+        // <div className="product_details_div" style={{ "display":"flex","padding":"20px","gap":"30px" }}>
+        <div className="flex p-5 gap-8">
             
             <img src={singleProduct.image} alt={singleProduct.title} style={styles.image}/>
             <div style={details}>

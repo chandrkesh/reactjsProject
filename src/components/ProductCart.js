@@ -36,18 +36,19 @@ export const ProductCart = () => {
 
   return listOfProduct.length===0 ? <Skeleton1/> :(
     <div>
-      <div style={{ marginTop:"10px" }}>
-        <input type="text" onChange={(e)=> setSearchText(e.target.value) } value={searchText} />
-        <button onClick={()=>{
-          const filterData = listOfProduct.filter((product)=>{
-            return  product.title.toLowerCase().includes(searchText.toLowerCase());
-          }) 
-          //console.log(filterData);
-          setFilterProductData(filterData);
-        }}>Search</button>
-      </div>
-
-      <button
+      <div className="mt-10 flex mx-5 space-x-10">
+        <div>
+          <input className="border border-gray-700 px-2 py-2" type="text" onChange={(e)=> setSearchText(e.target.value) } value={searchText} />
+          <button onClick={()=>{
+            const filterData = listOfProduct.filter((product)=>{
+              return  product.title.toLowerCase().includes(searchText.toLowerCase());
+            }) 
+            //console.log(filterData);
+            setFilterProductData(filterData);
+          }} className="bg-purple-600 px-6 py-2 rounded-sm text-white mx-2 space-x-2">Search</button>
+        </div>
+        
+        <button
         onClick={() => {
           //console.log("click on top rated button")
           const filteredProduct = listOfProduct.filter(product => product.rating.rate>=4);
@@ -55,14 +56,19 @@ export const ProductCart = () => {
           setFilterProductData(filteredProduct);
           
         }}
-        style={{ marginTop: "10px" }}>
+        className="bg-purple-600 px-6 py-2 rounded-sm text-white">
         Top Rated Product
       </button>
-      <div className="product_cart">
+      </div>
+
+      
+      <div className="max-w-7xl mx-auto grid grid-cols-5 gap-5 mt-10">
         {filterProductData.map((product, index) => {
           //console.log(product);
          //return <Product key={product.id} product={product} />; // commet for use link for open product details page
-        return <Link key={product.id} to={`/product_details/${product.id}`} className="product_link" ><Product product={ product}/></Link>
+        return <Link key={product.id} to={`/product_details/${product.id}`} className="product_link" >
+          <Product product={ product}/>
+          </Link>
         })}
       </div>
     </div>
